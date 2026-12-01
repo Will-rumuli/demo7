@@ -1,0 +1,22 @@
+{
+  "deviceOrientation": "landscape",
+  "showStatusBar": false,
+  "subPackages": [
+    {
+      "name": "res",
+      "root": "res/"
+    },
+    {
+      "name": "res2",
+      "root": "res2/"
+    },
+    {
+      "name": "res3",
+      "root": "res3/"
+    },
+    {
+      "name": "res4",
+      "root": "res4/"
+    }
+  ]
+}

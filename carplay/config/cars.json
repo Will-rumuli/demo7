@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "note": "车辆清单配置：新增车辆直接往 cars 里加一条；visible=false 的车辆不会出现在展厅，也不会加载其模型分包。model 为空表示暂无车模（展厅显示占位剪影）。",
+  "cars": [
+    {
+      "id": "su7",
+      "name": "SU7",
+      "cn": "闪电原型",
+      "sub": "EVAL-01",
+      "visible": false,
+      "avail": false,
+      "yawFix": -1.5707963267948966,
+      "model": { "pkg": "res", "file": "res/su7_mini.bin" },
+      "tags": ["纯电超跑", "后驱", "氮气漂移"],
+      "desc": "为街道赛打造的原型车。低重心、高转速电机，漂移过弯即可集气，出弯喷射加速。",
+      "spec": [["极速", "195", "KM/H"], ["0-100", "2.9", "S"], ["功率", "495", "KW"], ["驱动", "后驱", ""]],
+      "stats": [["极速", 0.84], ["加速", 0.92], ["操控", 0.78], ["漂移", 0.9], ["氮气", 0.72]],
+      "physics": { "vmax": 66, "accel": 18.2, "brakeForce": 34, "steerMax": 0.44, "grip": 9.4, "aLat": 31, "aDrift": 64, "wheelbase": 2.7, "nitroRate": 1.15 }
+    },
+    {
+      "id": "willgt",
+      "name": "WILL GT",
+      "cn": "威路 GT",
+      "sub": "GT-02",
+      "visible": true,
+      "avail": true,
+      "yawFix": 0,
+      "model": { "pkg": "res2", "file": "res2/will_GT_mini.bin" },
+      "tags": ["混动旗舰", "四驱", "弹射起步"],
+      "desc": "车队的旗舰赛车。更强下压力与四驱牵引，极速全场最高，适合长直道拉开距离。",
+      "spec": [["极速", "268", "KM/H"], ["0-100", "2.4", "S"], ["功率", "620", "KW"], ["驱动", "四驱", ""]],
+      "stats": [["极速", 0.96], ["加速", 0.98], ["操控", 0.88], ["漂移", 0.92], ["氮气", 0.9]],
+      "physics": { "vmax": 79, "accel": 16.4, "brakeForce": 38, "steerMax": 0.46, "grip": 10.0, "aLat": 35, "aDrift": 72, "wheelbase": 2.75, "nitroRate": 0.92 }
+    },
+    {
+      "id": "nebula07",
+      "name": "NEBULA 07",
+      "cn": "星云 07",
+      "sub": "NX-07",
+      "visible": true,
+      "avail": true,
+      "yawFix": 0,
+      "model": { "pkg": "res3", "file": "res3/nebula07_mini.bin" },
+      "tags": ["赛道级GT", "中置后驱", "高转自吸"],
+      "desc": "为长弯赛道调校的赛道级 GT。中置后驱布局带来中性入弯，高转自吸发动机越踩越有力，尾速表现全场最佳。",
+      "spec": [["极速", "312", "KM/H"], ["0-100", "3.2", "S"], ["功率", "480", "KW"], ["驱动", "后驱", ""]],
+      "stats": [["极速", 0.93], ["加速", 0.9], ["操控", 0.95], ["漂移", 0.86], ["氮气", 0.82]],
+      "physics": { "vmax": 76, "accel": 17.2, "brakeForce": 37, "steerMax": 0.47, "grip": 10.4, "aLat": 37, "aDrift": 68, "wheelbase": 2.72, "nitroRate": 0.98 }
+    },
+    {
+      "id": "blaze23",
+      "name": "BLAZE 23",
+      "cn": "烈焰 23",
+      "sub": "BZ-23",
+      "visible": true,
+      "avail": true,
+      "yawFix": 0,
+      "model": { "pkg": "res4", "file": "res4/blaze23_mini.bin" },
+      "tags": ["漂移特化", "前置后驱", "宽体套件"],
+      "desc": "宽体套件加前置后驱的漂移机器。转向角度大、尾部活，连续弯里能一路横着走，出弯靠氮气拉开距离。",
+      "spec": [["极速", "286", "KM/H"], ["0-100", "2.8", "S"], ["功率", "540", "KW"], ["驱动", "后驱", ""]],
+      "stats": [["极速", 0.88], ["加速", 0.94], ["操控", 0.86], ["漂移", 0.98], ["氮气", 0.88]],
+      "physics": { "vmax": 70, "accel": 18.8, "brakeForce": 36, "steerMax": 0.5, "grip": 9.7, "aLat": 33, "aDrift": 80, "wheelbase": 2.66, "nitroRate": 1.1 }
+    }
+  ]
+}

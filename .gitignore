@@ -1,0 +1,7 @@
+# macOS 压缩包残留
+__MACOSX/
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
