@@ -3,7 +3,7 @@ var THREE = WIN.THREE;
 var G = WIN.G;
 
 /* ============================================================
- * 巴音布鲁克的干 —— game.world.js
+ * 终点等我 —— game.world.js
  * 写实化资产层（全部程序化，零外部贴图）：
  *   W1 可平铺噪声 · W2 PBR 贴图工厂（albedo / normal / roughness 一次生成）
  *   W3 几何构建器（世界尺度 UV + 顶点色 + 合并为单 DrawCall）

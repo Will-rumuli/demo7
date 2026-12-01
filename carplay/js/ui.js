@@ -302,16 +302,16 @@ var G = WIN.G;
     },
     _policyText: function () {
       return [
-        ['隐私政策', '更新日期：2026年11月30日　生效日期：2026年11月30日'],
-        ['', '《巴音布鲁克的干》是一款由开发者独立提供的竞速小游戏。我们非常重视你的个人信息保护，并依据《个人信息保护法》等法律法规处理你的信息。使用本游戏前，请仔细阅读本政策。'],
+        ['隐私政策', '更新日期：2026年12月1日　生效日期：2026年12月1日'],
+        ['', '《终点等我》是一款由开发者独立提供的竞速小游戏。我们非常重视你的个人信息保护，并依据《个人信息保护法》等法律法规处理你的信息。使用本游戏前，请仔细阅读本政策。'],
         ['一、我们收集的信息', '1. 实名认证状态：通过抖音开放平台接口仅获取“已认证 / 未认证”的结果，不获取你的姓名与证件号码；\n2. 你主动填写的车手名、按键布局、画质设置与赛道成绩，保存在本机缓存；\n3. 画面适配所需的设备信息（机型、系统版本、屏幕尺寸、像素比、安全区），仅在本机使用。\n我们不会收集你的身份证号、银行卡号、通讯录、精确位置、相册、摄像头或剪贴板内容，也不会把这些信息上传到任何服务器。'],
         ['二、实名认证与防沉迷', '依照国家新闻出版署规定，游戏账号需完成实名认证。实名信息由抖音开放平台统一采集与校验，本游戏仅获取“已认证 / 未认证”的状态结果，不接触你的姓名与证件号码。未成年人仅在周五、周六、周日及法定节假日 20:00–21:00 可游玩，其他时间由平台防沉迷系统限制进入。'],
         ['三、信息的使用', '上述信息仅用于：在本机保存游戏进度与个人设置、按设备能力适配画面、按平台规则完成实名与防沉迷校验。本游戏没有服务器，不做账号匹配、排行榜或任何形式的数据回传，也不会将上述信息用于营销。'],
         ['四、信息的存储与共享', '全部数据仅保存在你的设备本地。除为实现实名与防沉迷校验而调用的抖音开放平台能力外，我们不会向任何第三方出售、出租或非法提供你的个人信息。法律法规另有规定的除外。'],
         ['五、你的权利', '你可以随时在游戏内修改车手名、清除本地缓存，或在抖音客户端设置中撤回授权、管理隐私权限。撤回授权后，相关功能可能无法继续使用。'],
         ['六、未成年人保护', '我们建议未成年人在监护人陪同下阅读本政策并合理安排游戏时间。如监护人发现未成年人未经同意使用本游戏，可通过下方方式联系我们处理。'],
-        ['七、政策更新', '本政策可能随功能或法规变化更新，更新后将在游戏内公示。继续使用本游戏即表示你接受更新后的政策。'],
-        ['八、联系我们', '如对本政策有疑问、意见或投诉，可通过抖音开放平台该小游戏的开发者客服入口与我们联系，我们将在收到后尽快处理。']
+        ['七、政策更新', '本政策可能随功能或法规变化更新，更新后会在游戏内公示。如有重大变更，我们会在启动时重新征求你的同意，不会默认视为你已接受。'],
+        ['八、联系我们', '如对本政策有疑问、意见或投诉，可通过邮箱 1531329811@qq.com 或抖音开放平台该小游戏的开发者客服入口与我们联系，我们将在收到后尽快处理。']
       ];
     },
     _policyPages: function (g, maxW, lineH, maxLines) {
@@ -419,7 +419,7 @@ var G = WIN.G;
     },
 
     driverName: function () {
-      return this.pilotName && this.pilotName.trim() ? this.pilotName.trim() : '车手';
+      return this.pilotName && this.pilotName.trim() ? this.pilotName.trim() : '未命名';
     },
     showPilot: function (from) {
       this.pilotReturn = from === 'showroom' ? 'showroom' : 'garage';
@@ -436,11 +436,11 @@ var G = WIN.G;
       }
       var name = String(this.pilotName || '').replace(/\s+/g, ' ').trim().slice(0, 12);
       if (name.indexOf('*') >= 0) {
-        this.toast('昵称包含敏感内容，请重新输入', 2600);
+        this.toast('车手名包含敏感内容，请重新输入', 2600);
         return;
       }
       if (!name) {
-        if (this.pilotReturn === 'showroom') { this.toast('昵称不能为空', 2000); return; }
+        if (this.pilotReturn === 'showroom') { this.toast('车手名不能为空', 2000); return; }
         name = '车手';
       }
       var renamed = this.pilotReturn === 'showroom';
@@ -450,7 +450,7 @@ var G = WIN.G;
       try { if (wx.hideKeyboard) wx.hideKeyboard({}); } catch (e) {}
       try { G.store.set('apex_user', name); } catch (e) {}
       this.show('showroom');
-      this.toast(renamed ? '昵称已更新' : '欢迎，' + name, 2200);
+      this.toast(renamed ? '车手名已更新' : '欢迎，' + name, 2200);
     },
     randomPilotName: function () {
       // 骰子：从预设昵称池换一个；若键盘正开着，先收起并忽略其回传值
@@ -481,7 +481,7 @@ var G = WIN.G;
       setTimeout(function () {
         if (!opened && self0.screen === 'pilot' && self0.pilotEditing) {
           self0.pilotEditing = false;
-          self0.toast('当前设备不支持键盘输入，可点骰子随机取昵称', 2400);
+          self0.toast('当前设备不支持键盘输入，可点骰子随机取车手名', 2400);
         }
       }, 700);
     },
@@ -528,7 +528,7 @@ var G = WIN.G;
       sr.slot = (sr.slot + dir + G.CARS.length) % G.CARS.length;
       this.applyCarToShowroom();
       var meta = G.CARS[sr.slot];
-      if (!meta.avail) this.toast('该车辆尚未解锁，完成赛事后开放');
+      if (!meta.avail) this.toast('该车辆暂未开放');
     },
     // 把当前槽位的车辆挂到展台；车模未加载时先占位并异步加载
     applyCarToShowroom: function () {
@@ -744,7 +744,7 @@ var G = WIN.G;
         case 'map-harbor': this.startRace('harbor'); break;
         case 'map-mountain': this.startRace('mountain'); break;
         case 'map-canyon': this.startRace('canyon'); break;
-        case 'map-locked': this.toast('赛道正在重新设计，敬请期待'); break;
+        case 'map-locked': this.toast('该赛道暂未开放'); break;
         case 'pause': this.pause(); break;
         case 'reset':
           if (this.ctx && this.ctx.race) this.ctx.race.respawn();
@@ -1003,7 +1003,7 @@ var G = WIN.G;
       var cy = H * 0.42;
       var f = '900 ' + Math.round(clamp(W * 0.075, 28, 64)) + 'px ' + F_LABEL;
       g.font = f;
-      var a = '巴音布鲁克', b = '的干';
+      var a = '终点', b = '等我';
       var wA = g.measureText(a).width, wB = g.measureText(b).width;
       var total = wA + wB;
       var x = W / 2 - total / 2;
@@ -1035,14 +1035,14 @@ var G = WIN.G;
       g.font = '900 ' + Math.round(W * 0.18) + 'px ' + F_NUM;
       g.fillStyle = C.signal;
       g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('巴音布鲁克', W / 2, H * 0.52);
+      g.fillText('终点等我', W / 2, H * 0.52);
       g.restore();
 
       var cx = W / 2;
       var cy = H * 0.36;
       var tf = '900 ' + Math.round(clamp(W * 0.075, 28, 56)) + 'px ' + F_LABEL;
       g.font = tf;
-      var a = '巴音布鲁克', b = '的干';
+      var a = '终点', b = '等我';
       var wA = g.measureText(a).width, wB = g.measureText(b).width;
       var sx = cx - (wA + wB) / 2;
       txt(g, a, sx, cy - 20, tf, C.bone, 'left');
@@ -1118,10 +1118,10 @@ var G = WIN.G;
       var W = this.W, H = this.H;
       g.fillStyle = C.ink; g.fillRect(0, 0, W, H);
       g.font = '900 ' + Math.round(clamp(W * 0.06, 26, 52)) + 'px ' + F_LABEL;
-      var w1 = g.measureText('巴音布鲁克').width, w2 = g.measureText('的干').width;
+      var w1 = g.measureText('终点').width, w2 = g.measureText('等我').width;
       var x = W / 2 - (w1 + w2) / 2;
-      txt(g, '巴音布鲁克', x, H * 0.44, g.font, C.bone, 'left');
-      txt(g, '的干', x + w1, H * 0.44, g.font, C.signal, 'left');
+      txt(g, '终点', x, H * 0.44, g.font, C.bone, 'left');
+      txt(g, '等我', x + w1, H * 0.44, g.font, C.signal, 'left');
       spaced(g, this.loadingMsg || '正在生成赛道', W / 2, H * 0.44 + 32, '500 12px ' + F_NUM, C.steel, 1.4, 'center');
     },
 
@@ -1150,7 +1150,7 @@ var G = WIN.G;
       cutPath(g, padL, topY, 30, 30, 10); g.fill();
       g.fillStyle = C.ink;
       cutPath(g, padL + 7, topY + 7, 16, 16, 6); g.fill();
-      txt(g, '巴音布鲁克', padL + 42, topY + 16, '900 20px ' + F_NUM, C.bone, 'left', 'middle');
+      txt(g, '终点等我', padL + 42, topY + 16, '900 20px ' + F_NUM, C.bone, 'left', 'middle');
       if (this.diagEnabled) this._addHit('diag', padL, topY, 210, 34);
       var dn = '车库 · 车手 ' + this.driverName();
       txt(g, dn, padL + 42, topY + 30, '500 10px ' + F_LABEL, C.steel, 'left', 'middle');
@@ -1510,7 +1510,7 @@ var G = WIN.G;
         if (d.locked) {
           var bw2 = 132, bx2 = px + pw - 30 - bw2;
           g.fillStyle = 'rgba(5,12,18,.9)'; g.fillRect(bx2, y + ch / 2 - 12, bw2, 24);
-          txt(g, '待开发', bx2 + bw2 / 2, y + ch / 2, '700 10px ' + F_LABEL, C.boneDim, 'center', 'middle');
+          txt(g, '即将开放', bx2 + bw2 / 2, y + ch / 2, '700 10px ' + F_LABEL, C.boneDim, 'center', 'middle');
           g.globalAlpha = 1;
           g.strokeStyle = 'rgba(120,220,255,.1)';
         } else {

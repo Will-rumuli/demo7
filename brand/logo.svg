@@ -42,16 +42,16 @@
 
   <!-- 字标 -->
   <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-weight="900">
-    <text x="318" y="312" font-size="118" letter-spacing="2" fill="url(#text)" filter="url(#hard)">巴音布鲁克</text>
-    <text x="928" y="312" font-size="118" letter-spacing="2" fill="#2de2ff">的干</text>
+    <text x="318" y="312" font-size="118" letter-spacing="2" fill="url(#text)" filter="url(#hard)">终点</text>
+    <text x="558" y="312" font-size="118" letter-spacing="2" fill="#2de2ff">等我</text>
   </g>
 
   <!-- 副标 -->
   <g font-family="'DIN Alternate','Arial Narrow','Microsoft YaHei',sans-serif" font-weight="600">
     <rect x="322" y="348" width="56" height="3" fill="#2de2ff"/>
-    <text x="398" y="358" font-size="24" letter-spacing="7" fill="#7f98a6">BAYINBULUKE GAN</text>
+    <text x="398" y="358" font-size="24" letter-spacing="7" fill="#7f98a6">ZHONGDIAN DENGWO</text>
     <text x="770" y="358" font-size="24" letter-spacing="7" fill="#ff7a2f">/</text>
-    <text x="800" y="358" font-size="24" letter-spacing="7" fill="#7f98a6">CANYON RACING</text>
+    <text x="790" y="358" font-size="24" letter-spacing="7" fill="#7f98a6">RACING</text>
   </g>
 
   <!-- 右侧速度线 -->

@@ -4,7 +4,7 @@ var G = WIN.G;
 var MeshoptDecoder = WIN.MeshoptDecoder;
 
 /* ============================================================
- * 巴音布鲁克的干 —— game.play.js
+ * 终点等我 —— game.play.js
  * 分层：车辆资源 / 车辆物理 / 追逐相机 / 比赛控制 / 展厅 / UI 状态机 / 主循环
  * ============================================================ */
 'use strict';
@@ -1537,7 +1537,7 @@ G.Showroom.prototype = {
 
   // 5. 模型异步加载（失败 -> 方块车兜底）；只加载当前上架的车辆
   G.bootReady = false;
-  setBoot(0.26, '正在载入 车库');
+  setBoot(0.26, '正在载入车库');
   var syncVisual = function (meta) {
     var vis = G.CarFactory.build(meta);
     G.carVisuals[meta.id] = vis;
@@ -1555,7 +1555,7 @@ G.Showroom.prototype = {
     }
   };
   G.CarFactory.load(firstCar.id, function (p) {
-    setBoot(0.26 + p * 0.6, '正在载入 车库');
+    setBoot(0.26 + p * 0.6, '正在载入车库');
   }, function (ok) {
     if (ok) { syncVisual(firstCar); setBoot(1, '车模就绪'); }
     else { G.UI.toast('车模加载失败，已启用备用赛车', 3600); setBoot(1, '备用车辆就绪'); }

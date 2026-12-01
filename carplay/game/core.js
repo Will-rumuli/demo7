@@ -2,7 +2,7 @@ var WIN = GameGlobal;
 var THREE = WIN.THREE;
 
 /* ============================================================
- * 巴音布鲁克的干 —— game.core.js
+ * 终点等我 —— game.core.js
  * 分层：工具 / 存储 / 输入 / 渲染核心 / 天空 / 程序化贴图 / 赛道环境生成
  * 原则：不依赖浏览器专属 API（localStorage/RAF 均做兜底），便于 threejs-miniprogram 适配
  * ============================================================ */
@@ -1072,7 +1072,7 @@ G.Tex = {
     g.strokeStyle = '#ffb347'; g.lineWidth = 4; g.strokeRect(6, 6, 500, 84);
     g.fillStyle = '#ffb347'; g.font = '900 52px PingFang SC, sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = '12px';
-    g.fillText('巴音布鲁克', 256, 52);
+    g.fillText('终点等我', 256, 52);
     var tex = new THREE.CanvasTexture(cv);
     tex.encoding = THREE.sRGBEncoding;
     this.cache.banner = tex; return tex;
